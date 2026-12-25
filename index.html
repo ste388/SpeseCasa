@@ -47,29 +47,6 @@ html, body {
     width: 24px !important;
 }
 
-
-/* STILE CONFIGURAZIONE FONDI */
-.fondo-row { display: flex; align-items: center; background: #fff; border: 1px solid #ddd; padding: 8px 10px; border-radius: 6px; margin-bottom: 6px; transition: background 0.2s; }
-.fondo-row:hover { background: #f9fafb; border-color: #bbb; }
-.fondo-nome { flex: 1; font-weight: 600; color: #2c3e50; font-size: 0.95em; margin-right: 10px; }
-.fondo-group { display: flex; flex-direction: column; margin-right: 10px; }
-.fondo-label { font-size: 0.7em; color: #7f8c8d; text-transform: uppercase; margin-bottom: 2px; }
-.fondo-input { padding: 6px 10px; border: 1px solid #ccc; border-radius: 4px; font-size: 1em; color: #333; width: 130px; background: #fff; }
-.fondo-input:focus { border-color: #007bff; outline: none; background: #f0f8ff; }
-.btn-del-mini { color: #dc3545; background: #fff0f0; border: 1px solid #ffcdd2; border-radius: 4px; width: 28px; height: 28px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-.btn-del-mini:hover { background: #dc3545; color: white; }
-
-/* STILE TABELLA PATRIMONIO */
-.pat-table { width: 100%; border-collapse: collapse; font-size: 0.85em; white-space: nowrap; }
-.th-date { background-color: #607d8b; color: white; border: 1px solid #546e7a; padding: 8px; }
-.th-tot { background-color: #0d47a1; color: white; border: 1px solid #002171; padding: 8px; }
-.th-liq { background-color: #00796b; color: white; border: 1px solid #004d40; padding: 8px; }
-.th-fondi { background-color: #f5f5f5; color: #333; border: 1px solid #ddd; padding: 8px; text-align: center; border-left: 2px solid #ccc; }
-.td-base { padding: 6px 8px; border-bottom: 1px solid #eee; }
-.td-tot { font-weight: bold; color: #0d47a1; background-color: #e3f2fd; border-bottom: 1px solid #bbdefb; }
-.td-liq { font-weight: bold; color: #00695c; background-color: #e0f2f1; border-bottom: 1px solid #b2dfdb; border-right: 2px solid #ccc; }
-.td-fondo-val { border-left: 1px solid #eee; padding-left: 8px; }
-
 /* LAYOUT GENERALE */
 body { font-family: 'Segoe UI', sans-serif; padding: 20px; max-width: 600px; margin: 0 auto; background: #f4f4f9; color: #333; }
 .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); margin-bottom: 20px; position: relative; }
@@ -503,47 +480,6 @@ tfoot td { border-top: 2px solid #333; font-weight: bold; padding-top: 15px; fon
     }
 }
 
-/* =====================================================
-   PATRIMONIO
-   ===================================================== */
-#modalPatrimonioMain {
-    display: none;
-}
-
-#modalPatrimonioMain.patrimonio-aperto {
-    display: block !important;
-    position: fixed !important;
-    top: 70px !important;
-    right: 0 !important;
-    bottom: 0 !important;
-    left: 0 !important;
-    width: 100vw !important;
-    max-width: 100vw !important;
-    height: calc(100vh - 70px) !important;
-    margin: 0 !important;
-    padding: 20px !important;
-    box-sizing: border-box !important;
-    overflow-x: hidden !important;
-    overflow-y: auto !important;
-    background: #f8f9fa !important;
-    z-index: 200000 !important;
-}
-
-#modalPatrimonioMain.patrimonio-aperto .modal-content {
-    display: block !important;
-    width: 100% !important;
-    max-width: none !important;
-    min-height: 100% !important;
-    height: auto !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    background: transparent !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    overflow: visible !important;
-}
-
 /* MOBILE: date sopra, pulsanti mese sotto e affiancati */
 @media screen and (max-width: 600px) {
     .filter-bar {
@@ -752,10 +688,6 @@ tfoot td { border-top: 2px solid #333; font-weight: bold; padding-top: 15px; fon
         </button>
 
         <div id="moreMenuDropdown" class="more-menu-dropdown">
-            <button type="button" onclick="toggleModalPatrimonio(); closeMoreMenu();">
-                🏛️ Patrimonio
-            </button>
-
             <button type="button" onclick="togglePanel('dataPanel'); closeMoreMenu();">
                 📂 Importa / Esporta dati
             </button>
@@ -768,7 +700,6 @@ tfoot td { border-top: 2px solid #333; font-weight: bold; padding-top: 15px; fon
 
     <!-- Solo PC: mostra direttamente gli ultimi menu -->
     <div class="desktop-only-menu">
-        <button class="icon-btn" onclick="toggleModalPatrimonio()" title="Patrimonio">🏛️</button>
         <div class="header-separator"></div>
         <button class="icon-btn" onclick="togglePanel('dataPanel')" title="Importa/Esporta Dati">📂</button>
         <button class="icon-btn" onclick="togglePanel('settingsPanel')" title="Gestisci Categorie">⚙️</button>
@@ -1237,83 +1168,6 @@ tfoot td { border-top: 2px solid #333; font-weight: bold; padding-top: 15px; fon
         </table>
     </div>
 
-    <!-- MODALE PATRIMONIO -->
-<div id="modalPatrimonioMain">
-    <div class="modal-content">
-
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; border-bottom:1px solid #eee; padding-bottom:10px; width:100%;">
-            <h3 style="margin:0; color:#2c3e50;">🏛️ Gestione Patrimonio</h3>
-
-            <button onclick="toggleModalPatrimonio()"
-                style="background:transparent; color:#666; font-size:1.5em; padding:0; width:auto; line-height:1; cursor:pointer;">
-                &times;
-            </button>
-        </div>
-
-        <div style="width:100%;">
-            <details style="background:#fff; border:1px solid #ddd; padding:10px; border-radius:5px; margin-bottom:10px; width:100%; box-sizing:border-box;">
-                <summary style="font-weight:bold; cursor:pointer; color:#007bff;">
-                    ⚙️ Configura Titoli / Fondi
-                </summary>
-
-                <div style="margin-top:10px;">
-                    <div id="listFondiConfig"></div>
-
-                    <div class="add-box" style="margin-top:10px; border-top:1px dashed #ccc; padding-top:10px; display:flex; flex-wrap:wrap; gap:5px;">
-                        <input type="text" id="newFondoNome" placeholder="Nome Titolo / ISIN" style="flex:1 1 100px; min-width:120px;">
-
-                        <input type="number" id="newFondoInvestito" placeholder="Caricato (€)" step="0.01" style="flex:1 1 80px; min-width:90px;">
-
-                        <input type="number" id="newFondoQuote" placeholder="N. Quote" step="0.001" style="flex:1 1 80px; min-width:80px;">
-
-                        <button onclick="aggiungiFondo()" style="background:#28a745; padding:8px 15px; color:white; border:none; border-radius:4px; cursor:pointer;">
-                            + Aggiungi
-                        </button>
-                    </div>
-                </div>
-            </details>
-
-            <details id="boxRilevazione" style="background:#f1f8e9; border:1px solid #c5e1a5; padding:10px; border-radius:5px; margin-bottom:20px; width:100%; box-sizing:border-box;">
-                <summary style="font-weight:bold; cursor:pointer; color:#33691e; display:flex; align-items:center;">
-                    <span style="margin-right:5px;">➕</span>
-                    Nuova Rilevazione
-                </summary>
-
-                <div style="margin-top:15px; border-top:1px solid #c5e1a5; padding-top:10px;">
-                    <div class="form-grid">
-                        <div class="data-control">
-                            <label>Data Rilevazione:</label>
-                            <input type="date" id="patrimonioDate">
-                        </div>
-
-                        <div class="data-control">
-                            <label>Liquidità Ste (Auto):</label>
-                            <input type="text" id="patrimonioLiq" readonly style="font-weight:bold; color:#007bff;">
-                        </div>
-                    </div>
-
-                    <div id="patrimonioInputsContainer" style="margin-top:10px;"></div>
-
-                    <button class="btn-offset" onclick="salvaRilevazionePatrimonio()" style="width:100%; margin-top:10px; background:#33691e;">
-                        💾 Salva Rilevazione
-                    </button>
-                </div>
-            </details>
-
-            <div style="width:100%; overflow:auto; max-height:calc(100vh - 250px); border:1px solid #eee;">
-                <table style="font-size:0.85em; white-space:nowrap; width:100%; border-collapse:collapse;">
-                    <thead id="patrimonioThead" style="position:sticky; top:0; background:#f1f1f1; z-index:5; box-shadow:0 1px 2px rgba(0,0,0,0.1);"></thead>
-                    <tbody id="patrimonioTbody"></tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-</div>
-
-            </div>
-        </div>
-    </div>
-
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
     import { getFirestore, collection, doc, getDocs, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
@@ -1381,10 +1235,7 @@ tfoot td { border-top: 2px solid #333; font-weight: bold; padding-top: 15px; fon
 	window.idScadenzaInModifica = null;
     window.note = [];
     window.idNotaModifica = null;
-    window.patrimonioHistory = [];
-    window.fondiConfig = [];
     window.balanceOffsets = { Ste: 0, Vale: 0, CC: 0 };
-    window.idPatrimonioModifica = null;
     
     const DEF_CAT = ["Stipendio", "Entrata", "Ricarica CC", "Bolletta", "Supermercato", "Benzina", "Casa", "Varie", "Pranzo - Cena", "Ape - Cola", "Farmacia", "Cura personale", "Vacanze", "Lorenzo", "Regali", "Anticipo", "PRELIEVO", "Bar", "Fondo"];
     const DEF_BOL = ["Enel", "Gas", "Acqua", "Telefono", "Asilo", "Mutuo", "Telepass"];
@@ -1409,7 +1260,7 @@ window.caricaTuttoDaFirebase = async function() {
             if (s.tipiBolletta) window.tipiBolletta = [...new Set([...s.tipiBolletta, ...DEF_BOL])];
             if (s.nomiSuper) window.nomiSuper = s.nomiSuper;
             if (s.balanceOffsets) window.balanceOffsets = s.balanceOffsets;
-            if (s.fondiConfig) window.fondiConfig = s.fondiConfig;
+            
         } else {
             await window.salvaSettingsSuFirebase();
         }
@@ -1419,9 +1270,6 @@ window.caricaTuttoDaFirebase = async function() {
 
         const snapNote = await getDocs(collection(db, "note"));
         window.note = snapNote.docs.map(d => d.data());
-
-        const snapPat = await getDocs(collection(db, "patrimonio"));
-        window.patrimonioHistory = snapPat.docs.map(d => d.data());
 
         console.log(`✅ Dati caricati!`);
         initUI();
@@ -1437,15 +1285,13 @@ window.caricaTuttoDaFirebase = async function() {
     window.salvaMovimentoSuFirebase = async function(mov) { await setDoc(doc(db, "movimenti", String(mov.id)), mov); }
     window.eliminaMovimentoSuFirebase = async function(id) { await deleteDoc(doc(db, "movimenti", String(id))); }
     window.salvaSettingsSuFirebase = async function() {
-        const obj = { categorie: window.categorie, tipiBolletta: window.tipiBolletta, nomiSuper: window.nomiSuper, balanceOffsets: window.balanceOffsets, fondiConfig: window.fondiConfig || [] };
+        const obj = { categorie: window.categorie, tipiBolletta: window.tipiBolletta, nomiSuper: window.nomiSuper, balanceOffsets: window.balanceOffsets };
         await setDoc(doc(db, "settings", "main"), obj);
     }
     window.salvaScadenzaSuFirebase = async function(obj) { await setDoc(doc(db, "scadenze", String(obj.id)), obj); }
     window.eliminaScadenzaSuFirebase = async function(id) { await deleteDoc(doc(db, "scadenze", String(id))); }
     window.salvaNotaSuFirebase = async function(obj) { await setDoc(doc(db, "note", String(obj.id)), obj); }
     window.eliminaNotaSuFirebase = async function(id) { await deleteDoc(doc(db, "note", String(id))); }
-    window.salvaPatrimonioSuFirebase = async function(obj) { await setDoc(doc(db, "patrimonio", String(obj.id)), obj); }
-    window.eliminaPatrimonioSuFirebase = async function(id) { await deleteDoc(doc(db, "patrimonio", String(id))); }
 
 window.formatEuro = function(numero) {
     let val = Number(numero);
@@ -1465,7 +1311,7 @@ window.formatEuro = function(numero) {
 
 
     // --- NUOVA LOGICA CONSUMI ---
-    window.logica_consumi_new = function () {
+window.logica_consumi_new = function () {
     const sel = document.getElementById('sel_tipo_bolletta_new');
     const box = document.getElementById('box_consumo_new');
     const lbl = document.getElementById('lbl_consumo_new');
@@ -1481,38 +1327,37 @@ window.formatEuro = function(numero) {
     const speciali = ['Enel', 'Gas', 'Acqua'];
     const isSpeciale = speciali.includes(tipo);
 
-    if (box) {
-        box.style.display = isSpeciale ? 'block' : 'none';
-    }
+    if (box) box.style.display = isSpeciale ? 'block' : 'none';
 
     if (isSpeciale) {
+        let unit = '';
         if (tipo === 'Enel') {
             if (lbl) lbl.innerText = 'Consumo Energia:';
-            if (spanUnit) spanUnit.innerText = 'kWh';
+            unit = 'kWh';
         } else if (tipo === 'Gas') {
             if (lbl) lbl.innerText = 'Consumo Gas:';
-            if (spanUnit) spanUnit.innerText = 'Smc';
+            unit = 'Smc';
         } else if (tipo === 'Acqua') {
             if (lbl) lbl.innerText = 'Consumo Acqua:';
-            if (spanUnit) spanUnit.innerText = 'm³';
+            unit = 'm³';
         }
-
-        if (descrizione && !descrizione.value.trim()) {
-            descrizione.value = `Bolletta ${tipo}`;
-        }
+        if (spanUnit) spanUnit.innerText = unit;
+        if (inpConsumo) inpConsumo.dataset.unit = unit;
     } else {
-        if (inpConsumo) inpConsumo.value = '';
+        if (inpConsumo) {
+            inpConsumo.value = '';
+            inpConsumo.dataset.unit = '';
+        }
         if (inpDal) inpDal.value = '';
         if (inpAl) inpAl.value = '';
         if (spanUnit) spanUnit.innerText = '';
         if (lbl) lbl.innerText = 'Consumo:';
-
-        if (descrizione) {
-            descrizione.value = tipo ? `Bolletta ${tipo}` : '';
+        if (descrizione && !tipo && descrizione.value.startsWith('Bolletta ')) {
+            descrizione.value = '';
         }
     }
 
-    if (typeof window.logica_descrizione_new === 'function') {
+    if (tipo && typeof window.logica_descrizione_new === 'function') {
         window.logica_descrizione_new();
     }
 };
@@ -1524,16 +1369,39 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
     window.logica_descrizione_new = function() {
-        const sel = document.getElementById('sel_tipo_bolletta_new');
-        const inp = document.getElementById('inp_consumo_new');
-        const desc = document.getElementById('descrizione');
-        if(sel && desc) {
-            let testo = "Bolletta " + sel.value;
-            const cons = inp.value; const unit = inp.dataset.unit;
-            if(cons && unit) testo += " - (" + cons + " " + unit + ")";
-            desc.value = testo;
-        }
+    const sel = document.getElementById('sel_tipo_bolletta_new');
+    const inp = document.getElementById('inp_consumo_new');
+    const inpDal = document.getElementById('inp_bolletta_dal');
+    const inpAl = document.getElementById('inp_bolletta_al');
+    const desc = document.getElementById('descrizione');
+    if (!sel || !desc) return;
+
+    const tipo = (sel.value || '').trim();
+    if (!tipo) return;
+
+    const formattaDataIta = (dataString) => {
+        if (!dataString) return '';
+        const [y, m, d] = dataString.split('-');
+        return `${d}/${m}/${y.slice(-2)}`;
+    };
+
+    let testo = "Bolletta " + tipo;
+    const cons = inp ? inp.value.trim() : '';
+    const unit = inp ? (inp.dataset.unit || '') : '';
+    if (cons && unit) testo += " - (" + cons + " " + unit + ")";
+
+    const dal = inpDal ? inpDal.value : '';
+    const al = inpAl ? inpAl.value : '';
+    if (dal && al) {
+        testo += ` dal ${formattaDataIta(dal)} al ${formattaDataIta(al)}`;
+    } else if (dal) {
+        testo += ` dal ${formattaDataIta(dal)}`;
+    } else if (al) {
+        testo += ` fino al ${formattaDataIta(al)}`;
     }
+
+    desc.value = testo;
+};
 
     function initUI() {
         popolaSelect('categoria', window.categorie);
@@ -1550,7 +1418,6 @@ initDateRange('statStart', 'statEnd');
         if(window.renderSettings) window.renderSettings();
         if(window.renderScadenze) window.renderScadenze();
         if(window.renderNote) window.renderNote();
-        if(window.initPatrimonio) window.initPatrimonio();
         if(window.checkAlertScadenze) window.checkAlertScadenze();
     }
 
@@ -1696,13 +1563,6 @@ initDateRange('statStart', 'statEnd');
     
 	window.closeAllPanels = function() {
 	
-	    const patrimonio = document.getElementById('modalPatrimonioMain');
-
-    if (patrimonio) {
-        patrimonio.classList.remove('patrimonio-aperto');
-        patrimonio.style.display = 'none';
-    }
-	
     [
         'statsPanel',
         'settingsPanel',
@@ -1782,81 +1642,114 @@ window.salvaNuovo = async function(t, movimentoGiaPronto) {
 
 window.confermaModifica = async function() {
     const m = window.movimenti.find(x => String(x.id) === String(window.idInModifica));
-    if(!m) return alert("Errore");
+    if (!m) return alert("Errore: movimento non trovato.");
+
+    const dataVal = document.getElementById('data').value;
+    const importoVal = parseFloat(document.getElementById('importo').value);
+    if (!dataVal || isNaN(importoVal) || importoVal <= 0) {
+        return alert("Controlla data e importo.");
+    }
 
     const cat = document.getElementById('categoria').value;
-    const tipo = document.getElementById('sel_tipo_bolletta_new')?.value || '';
+    const conto = document.getElementById('conto').value;
 
-    m.data = document.getElementById('data').value;
-    m.conto = document.getElementById('conto').value;
-    m.importo = parseFloat(document.getElementById('importo').value) || 0;
-
+    m.data = dataVal;
+    m.conto = conto;
+    m.importo = importoVal;
+    m.tipo = (cat === 'Stipendio' || cat === 'Entrata') ? 'entrata' : 'uscita';
     m.rawCat = cat;
     m.rawSub = '';
+    m.categoria = cat;
 
-    if(cat === 'Bolletta') {
-        m.rawSub = document.getElementById('sel_tipo_bolletta_new')?.value || '';
-        m.bollettaConsumo = document.getElementById('inp_consumo_new')?.value || '';
-        m.bollettaDal = document.getElementById('inp_bolletta_dal')?.value || '';
-        m.bollettaAl = document.getElementById('inp_bolletta_al')?.value || '';
-        m.linkPdf = document.getElementById('inp_pdf_new')?.value || '';
+    // Pulisce eventuali residui della categoria precedente
+    m.datiBenzina = null;
+    m.linkPdf = '';
+    m.categoriaBolletta = '';
+    m.tipoBolletta = '';
+    m.bollettaConsumo = '';
+    m.bollettaDal = '';
+    m.bollettaAl = '';
+    m.consumoBolletta = '';
+    m.consumoBollettaDal = '';
+    m.consumoBollettaAl = '';
 
-        // Campi normalizzati
+    if (cat === 'Bolletta') {
+        const sub = document.getElementById('sel_tipo_bolletta_new')?.value || '';
+        const speciali = ['Enel', 'Gas', 'Acqua'];
+        const consumo = speciali.includes(sub) ? (document.getElementById('inp_consumo_new')?.value || '') : '';
+        const dal = speciali.includes(sub) ? (document.getElementById('inp_bolletta_dal')?.value || '') : '';
+        const al = speciali.includes(sub) ? (document.getElementById('inp_bolletta_al')?.value || '') : '';
+
+        m.rawSub = sub;
+        m.categoria = sub ? `${cat} - ${sub}` : cat;
+        m.linkPdf = document.getElementById('inp_pdf_new')?.value.trim() || '';
+
         m.categoriaBolletta = cat;
-        m.tipoBolletta = m.rawSub;
-        m.consumoBolletta = m.bollettaConsumo;
-        m.consumoBollettaDal = m.bollettaDal;
-        m.consumoBollettaAl = m.bollettaAl;
+        m.tipoBolletta = sub;
+        m.bollettaConsumo = consumo;
+        m.bollettaDal = dal;
+        m.bollettaAl = al;
+        m.consumoBolletta = consumo;
+        m.consumoBollettaDal = dal;
+        m.consumoBollettaAl = al;
 
-        // Descrizione COMPLETA con consumo e date
         const formattaDataIta = (dataString) => {
-            if(!dataString) return "";
+            if (!dataString) return "";
             const [y, mo, d] = dataString.split('-');
             return `${d}/${mo}/${y.slice(-2)}`;
         };
 
-        let descComposta = `Bolletta ${m.rawSub}`;
-
-        if (m.bollettaConsumo) {
+        let descComposta = sub ? `Bolletta ${sub}` : 'Bolletta';
+        if (consumo) {
             const unita = (document.getElementById('span_unit_new')?.innerText || '').trim();
-            descComposta += ` - (${m.bollettaConsumo} ${unita.replace('/', '').trim()})`;
+            descComposta += unita ? ` - (${consumo} ${unita.replace('/', '').trim()})` : ` - (${consumo})`;
         }
-        if (m.bollettaDal && m.bollettaAl) {
-            descComposta += ` dal ${formattaDataIta(m.bollettaDal)} al ${formattaDataIta(m.bollettaAl)}`;
-        } else if (m.bollettaDal) {
-            descComposta += ` dal ${formattaDataIta(m.bollettaDal)}`;
-        } else if (m.bollettaAl) {
-            descComposta += ` fino al ${formattaDataIta(m.bollettaAl)}`;
+        if (dal && al) {
+            descComposta += ` dal ${formattaDataIta(dal)} al ${formattaDataIta(al)}`;
+        } else if (dal) {
+            descComposta += ` dal ${formattaDataIta(dal)}`;
+        } else if (al) {
+            descComposta += ` fino al ${formattaDataIta(al)}`;
         }
-
         m.descrizione = descComposta;
-    }
-    else if(cat === 'Stipendio') {
-        m.linkPdf = document.getElementById('inp_pdf_new')?.value || '';
-    }
-    else if(cat === 'Supermercato') {
-        m.rawSub = document.getElementById('selectSuper')?.value || '';
-    }
-    else if(cat === 'Benzina') {
-        m.datiBenzina = {
-            litri: document.getElementById('benLitri')?.value || '',
-            km: document.getElementById('benKm')?.value || '',
-            prezzo: document.getElementById('benPrezzo')?.value || '',
-            distributore: document.getElementById('benDistributore')?.value || ''
-        };
-    }
+    } else {
+        if (cat === 'Stipendio') {
+            m.linkPdf = document.getElementById('inp_pdf_new')?.value.trim() || '';
+        } else if (cat === 'Supermercato') {
+            const subS = document.getElementById('selectSuper')?.value || '';
+            m.rawSub = subS;
+            m.categoria = subS ? `${cat} - ${subS}` : cat;
+        } else if (cat === 'Benzina') {
+            m.datiBenzina = {
+                litri: document.getElementById('benLitri')?.value || '',
+                km: document.getElementById('benKm')?.value || '',
+                prezzo: document.getElementById('benPrezzo')?.value || '',
+                distributore: document.getElementById('benDistributore')?.value || ''
+            };
+        }
 
-    if(cat !== 'Bolletta') {
         const descrizioneOriginale = document.getElementById('descrizione').value.trim();
-        m.descrizione = descrizioneOriginale || m.descrizione;
+        m.descrizione = descrizioneOriginale || m.descrizione || "Nessuna descrizione";
     }
 
-    await salvaMovimentoSuFirebase(m);
+    try {
+        await salvaMovimentoSuFirebase(m);
+    } catch (e) {
+        console.error("Errore aggiornamento movimento su Firebase:", e);
+        alert("Attenzione: la modifica non è stata salvata sul server.");
+        return;
+    }
 
     const idx = window.movimenti.findIndex(x => String(x.id) === String(m.id));
-    if(idx !== -1) window.movimenti[idx] = m;
+    if (idx !== -1) window.movimenti[idx] = m;
 
     window.idInModifica = null;
+    const titoloForm = document.getElementById('titoloForm');
+    if (titoloForm) {
+        titoloForm.textContent = "Nuova Voce";
+        titoloForm.style.color = "#007bff";
+    }
+
     render();
     calcolaSaldiGlobali();
     resetForm();
@@ -1912,24 +1805,86 @@ function formatDataScad(dataString) {
     }
 });
 	
-    window.getDatiForm = function(){
-        const desc=document.getElementById('descrizione').value.trim(), imp=parseFloat(document.getElementById('importo').value), dt=document.getElementById('data').value, cat=document.getElementById('categoria').value, c=document.getElementById('conto').value;
-        const subB=document.getElementById('sel_tipo_bolletta_new') ? document.getElementById('sel_tipo_bolletta_new').value : ""; // NUOVO ID
-        const pdf=document.getElementById('inp_pdf_new') ? document.getElementById('inp_pdf_new').value.trim() : ""; // NUOVO ID
-        const subS=document.getElementById('selectSuper').value;
-        const bL=document.getElementById('benLitri').value, bK=document.getElementById('benKm').value, bP=document.getElementById('benPrezzo').value, bD=document.getElementById('benDistributore').value;
-        if(isNaN(imp)||imp<=0||!dt)return null;
-        let cf=cat, sv=null, eb=null;
-        if(cat==='Bolletta'&&subB){cf=`${cat} - ${subB}`;sv=subB;} else if(cat==='Supermercato'&&subS){cf=`${cat} - ${subS}`;sv=subS;} else if(cat==='Benzina'){eb={litri:bL,km:bK,prezzo:bP,distributore:bD};}
-        return {descrizione:desc||"Nessuna descrizione",importo:imp,data:dt,categoria:cf,conto:c,rawCat:cat,rawSub:sv,linkPdf:pdf,datiBenzina:eb};
+window.getDatiForm = function() {
+    const desc = document.getElementById('descrizione').value.trim();
+    const imp = parseFloat(document.getElementById('importo').value);
+    const dt = document.getElementById('data').value;
+    const cat = document.getElementById('categoria').value;
+    const c = document.getElementById('conto').value;
+    const subB = document.getElementById('sel_tipo_bolletta_new')?.value || "";
+    const pdf = (cat === 'Bolletta' || cat === 'Stipendio')
+        ? (document.getElementById('inp_pdf_new')?.value.trim() || "")
+        : "";
+    const subS = document.getElementById('selectSuper').value;
+    const bL = document.getElementById('benLitri').value;
+    const bK = document.getElementById('benKm').value;
+    const bP = document.getElementById('benPrezzo').value;
+    const bD = document.getElementById('benDistributore').value;
+
+    if (isNaN(imp) || imp <= 0 || !dt) return null;
+
+    let cf = cat, sv = null, eb = null;
+    let consumo = '', consumoDal = '', consumoAl = '';
+
+    if (cat === 'Bolletta' && subB) {
+        cf = `${cat} - ${subB}`;
+        sv = subB;
+        if (['Enel', 'Gas', 'Acqua'].includes(subB)) {
+            consumo = document.getElementById('inp_consumo_new')?.value.trim() || '';
+            consumoDal = document.getElementById('inp_bolletta_dal')?.value || '';
+            consumoAl = document.getElementById('inp_bolletta_al')?.value || '';
+        }
+    } else if (cat === 'Supermercato' && subS) {
+        cf = `${cat} - ${subS}`;
+        sv = subS;
+    } else if (cat === 'Benzina') {
+        eb = { litri: bL, km: bK, prezzo: bP, distributore: bD };
     }
-    window.resetForm = function(){
-        document.getElementById('descrizione').value=''; document.getElementById('importo').value=''; document.getElementById('categoria').value=window.categorie[0];
-        document.getElementById('sel_tipo_bolletta_new').value=''; document.getElementById('inp_pdf_new').value=''; // RESET NUOVI ID
-        document.getElementById('selectSuper').value=''; document.getElementById('benLitri').value=''; document.getElementById('benKm').value=''; document.getElementById('benPrezzo').value=''; document.getElementById('benDistributore').value='';
-        gestisciCategoria(); impostaDataOggi();
-		aggiornaBottoniVisibili(); // <-- AGGIUNGI ALLA FINE
+
+    return {
+        descrizione: desc || "Nessuna descrizione",
+        importo: imp,
+        data: dt,
+        categoria: cf,
+        conto: c,
+        rawCat: cat,
+        rawSub: sv,
+        linkPdf: pdf,
+        datiBenzina: eb,
+        consumo,
+        consumoDal,
+        consumoAl
+    };
+};
+
+window.resetForm = function() {
+    document.getElementById('descrizione').value = '';
+    document.getElementById('importo').value = '';
+    document.getElementById('categoria').value = window.categorie[0];
+    document.getElementById('sel_tipo_bolletta_new').value = '';
+    document.getElementById('inp_pdf_new').value = '';
+
+    const inpConsumo = document.getElementById('inp_consumo_new');
+    if (inpConsumo) {
+        inpConsumo.value = '';
+        inpConsumo.dataset.unit = '';
     }
+    const inpDal = document.getElementById('inp_bolletta_dal');
+    if (inpDal) inpDal.value = '';
+    const inpAl = document.getElementById('inp_bolletta_al');
+    if (inpAl) inpAl.value = '';
+    const spanUnit = document.getElementById('span_unit_new');
+    if (spanUnit) spanUnit.innerText = '';
+
+    document.getElementById('selectSuper').value = '';
+    document.getElementById('benLitri').value = '';
+    document.getElementById('benKm').value = '';
+    document.getElementById('benPrezzo').value = '';
+    document.getElementById('benDistributore').value = '';
+    gestisciCategoria();
+    impostaDataOggi();
+    aggiornaBottoniVisibili();
+};
     window.gestisciCategoria = function() {
     const c = document.getElementById('categoria').value;
     const bE = document.getElementById('btnEntrata');
@@ -2432,7 +2387,8 @@ window.calcolaSaldiGlobali = function() {
 				const importoIt = importoNum.toFixed(2).replace('.', ',');
 
 				// Scriviamo la riga solo se ha senso
-				csvContent += `${dataIt};${clean(row.conto)};${clean(row.categoria)};${clean(row.sottocategoria)};${clean(row.descrizione)};${clean(row.tipo)};${importoIt}\n`;
+				const subCat = row.rawSub || row.tipoBolletta || row.sottocategoria || '';
+				csvContent += `${dataIt};${clean(row.conto)};${clean(row.categoria)};${clean(subCat)};${clean(row.descrizione)};${clean(row.tipo)};${importoIt}\n`;
 			});
 
 			// 3. Scarica
@@ -2468,82 +2424,9 @@ window.calcolaSaldiGlobali = function() {
     window.rimuoviVoce = async function(t,v){ if(!confirm("Del?"))return; if(t==='cat')window.categorie=window.categorie.filter(x=>x!==v); else if(t==='boll')window.tipiBolletta=window.tipiBolletta.filter(x=>x!==v); else window.nomiSuper=window.nomiSuper.filter(x=>x!==v); renderSettings(); initUI(); await salvaSettingsSuFirebase(); }
     window.spostaVoce = async function(t,i,o){ let a; if(t==='cat')a=window.categorie;else if(t==='boll')a=window.tipiBolletta;else a=window.nomiSuper; const n=i+o; if(n<0||n>=a.length)return; [a[i],a[n]]=[a[n],a[i]]; renderSettings(); initUI(); await salvaSettingsSuFirebase(); }
 
-   window.salvaNuovaScadenza = async function() {
-    const data = document.getElementById('scadDate').value;
-    const conto = document.getElementById('scadConto').value;
-    const importo = parseFloat(document.getElementById('scadImporto').value);
-    const cat = document.getElementById('scadCategoria').value;
-    const desc = document.getElementById('scadDesc').value.trim();
-    const link = document.getElementById('scadLink').value.trim();
-    const sub = document.getElementById('scadSub')?.value || '';
-    const consumo = document.getElementById('scadConsumo')?.value || '';
-    const unita = document.getElementById('scadUnita')?.value || '';
-    const dataDal = document.getElementById('scadDal')?.value || '';
-    const dataAl = document.getElementById('scadAl')?.value || '';
+   window.eliminaScadenza = async function(id) { if(confirm("Eliminare?")) { window.scadenze = window.scadenze.filter(x => x.id !== id); renderScadenze(); checkAlertScadenze(); await eliminaScadenzaSuFirebase(id); } }
 
-    if(!data || !cat) {
-        alert('Compila data e categoria.');
-        return;
-    }
-
-    // Se è bolletta ma non ho tipo, non forza descrizione
-    if (cat === 'Bolletta' && !sub) {
-        alert('Per Bolletta, scegli il tipo (Enel/Gas/Acqua).');
-        return;
-    }
-
-   const nuovaScadenza = {
-    id: Date.now(),
-    data: data,
-    conto: conto,
-    importo: isNaN(importo) ? 0 : importo,
-    categoria: cat,
-    rawSub: sub,
-    bollettaConsumo: consumo,
-    bollettaUnita: unita,
-    bollettaDal: dataDal,
-    bollettaAl: dataAl,
-    descrizione: desc,
-    link: ''
-};
-
-    // Inserimento nella lista
-    window.scadenze.push(nuovaScadenza);
-
-    // Aggiorna grafica
-    renderScadenze();
-    if(typeof checkAlertScadenze === "function") checkAlertScadenze();
-
-    // Reset form
-    document.getElementById('scadDate').value = '';
-    document.getElementById('scadImporto').value = '';
-    document.getElementById('scadDesc').value = '';
-    document.getElementById('scadLink').value = '';
-    document.getElementById('scadConsumo').value = '';
-    document.getElementById('scadDal').value = '';
-    document.getElementById('scadAl').value = '';
-    document.getElementById('scadSub').value = '';
-    window.idScadenzaInModifica = null;
-
-    const btn = document.querySelector('button[onclick="salvaNuovaScadenza()"]');
-    if(btn) {
-        btn.innerHTML = "Salva Scadenza";
-        btn.style.background = "";
-    }
-
-    // Se hai salvataggio Firebase, salva qui
-    try {
-        if(typeof salvaScadenzaSuFirebase === "function") {
-            await salvaScadenzaSuFirebase(nuovaScadenza);
-        }
-    } catch(e) {
-        console.error("Errore salvataggio Firebase:", e);
-        alert("Attenzione: la scadenza non è stata salvata sul server per un problema di rete.");
-    }
-};
-    window.eliminaScadenza = async function(id) { if(confirm("Eliminare?")) { window.scadenze = window.scadenze.filter(x => x.id !== id); renderScadenze(); checkAlertScadenze(); await eliminaScadenzaSuFirebase(id); } }
-	
-   window.pagaRinnova = function(id, mesi) {
+    window.pagaRinnova = function(id, mesi) {
     const idx = window.scadenze.findIndex(x => x.id === id);
     if (idx === -1) return alert("Scadenza non trovata");
 
@@ -2587,6 +2470,7 @@ window.calcolaSaldiGlobali = function() {
         consumoBollettaAl: s.bollettaAl || '',
         consumoBolletta: s.bollettaConsumo || '',
 
+        tipo: 'uscita',
         tipologia: 'spesa'
     };
 
@@ -2635,32 +2519,32 @@ window.calcolaSaldiGlobali = function() {
 };
 
     window.renderScadenze = function() {
-    const div = document.getElementById('listScadenze'); 
-    if(!div) return; 
+    const div = document.getElementById('listScadenze');
+    if(!div) return;
     div.innerHTML = '';
-    
-    window.scadenze.sort((a,b) => new Date(a.data) - new Date(b.data)); 
-    
-    if(window.scadenze.length === 0){ 
-        div.innerHTML = '<p style="color:#888; text-align:center;">Nessuna scadenza.</p>'; 
-        return; 
+
+    window.scadenze.sort((a,b) => new Date(a.data) - new Date(b.data));
+
+    if(window.scadenze.length === 0){
+        div.innerHTML = '<p style="color:#888; text-align:center;">Nessuna scadenza.</p>';
+        return;
     }
-    
-    const oggi = new Date(); 
+
+    const oggi = new Date();
     oggi.setHours(0,0,0,0);
-    
+
     window.scadenze.forEach(s => {
-        const [y, m, d] = s.data.split('-'); 
-        const scadDt = new Date(y, m-1, d); 
-        scadDt.setHours(0,0,0,0); 
+        const [y, m, d] = s.data.split('-');
+        const scadDt = new Date(y, m-1, d);
+        scadDt.setHours(0,0,0,0);
         const diff = Math.ceil((scadDt - oggi) / (86400000));
-        
+
         let st = diff<0 ? 'scad-status-red' : (diff<=2 ? 'scad-status-yellow' : (diff<=5 ? 'scad-status-blue' : ''));
-        let cc = s.categoria; 
+        let cc = s.categoria;
         if(s.rawSub) cc += ` (${s.rawSub})`;
 
         const dataFormattata = `${d}/${m}/${y}`;
-        
+
         // Icona link
         let htmlLink = s.link ? `<a href="${s.link}" target="_blank" style="margin-left:8px; text-decoration:none;" title="Apri Link">🌐</a>` : '';
 
@@ -2682,7 +2566,7 @@ window.calcolaSaldiGlobali = function() {
                     ${importoStr}
                 </div>
             </div>
-            
+
             <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px;">
                 <div class="s-btn-group">
                     <button class="s-btn" onclick="pagaRinnova(${s.id},1)">+1M</button>
@@ -2690,7 +2574,7 @@ window.calcolaSaldiGlobali = function() {
                     <button class="s-btn" onclick="pagaRinnova(${s.id},3)">+3M</button>
                     <button class="s-btn" onclick="pagaRinnova(${s.id},12)">+1A</button>
                 </div>
-                
+
                 <div style="display:flex; gap:5px;">
                     <button class="s-btn" onclick="preparaModificaScadenza(${s.id})" style="background:#ff9800; color:white;">✏️</button>
                     <button class="s-btn s-btn-del" onclick="eliminaScadenza(${s.id})">🗑</button>
@@ -2895,9 +2779,8 @@ window.modificaNota = function(id) {
 };
 
 
-window.salvaModificaNota = function(id) {
+window.salvaModificaNota = async function(id) {
     const n = window.note.find(x => String(x.id) === String(id));
-
     if (!n) return;
 
     const data = document.getElementById(`edit-nota-data-${id}`).value;
@@ -2908,59 +2791,61 @@ window.salvaModificaNota = function(id) {
         return alert('Inserisci almeno data e oggetto.');
     }
 
-    n.data = data;
-    n.oggetto = oggetto;
-    n.testo = testo;
+    const notaAggiornata = { ...n, data, oggetto, testo };
 
-    /* Usa la tua funzione di salvataggio, se presente */
-    if (typeof window.salvaDati === 'function') {
-        window.salvaDati();
+    try {
+        await window.salvaNotaSuFirebase(notaAggiornata);
+    } catch (e) {
+        console.error("Errore salvataggio nota su Firebase:", e);
+        alert("Attenzione: la modifica della nota non è stata salvata sul server.");
+        return;
     }
 
+    Object.assign(n, notaAggiornata);
     window.renderNote();
 };
 
 window.renderNote = function() {
-    const div = document.getElementById('listNote'); 
-    if(!div) return; 
+    const div = document.getElementById('listNote');
+    if(!div) return;
     div.innerHTML = '';
-    
-    window.note.sort((a,b) => new Date(b.data) - new Date(a.data)); 
-    
+
+    window.note.sort((a,b) => new Date(b.data) - new Date(a.data));
+
     if(window.note.length === 0){
-        div.innerHTML='<p style="color:#888; text-align:center;">Nessuna nota.</p>'; 
-        return; 
+        div.innerHTML='<p style="color:#888; text-align:center;">Nessuna nota.</p>';
+        return;
     }
-    
-    window.note.forEach(n => { 
-        const [y, m, d] = n.data.split('-'); 
+
+    window.note.forEach(n => {
+        const [y, m, d] = n.data.split('-');
         const annoAbbr = y.slice(-2);
         const dataFormattata = `${d}/${m}/${annoAbbr}`;
-        
+
         // Prendiamo esattamente quello che hai salvato nel database (il testo/importo)
         const valoreSotto = n.testo ? n.testo : '';
 
         div.innerHTML += `<div class="note-card" style="padding:12px; border-bottom:1px solid #eee;">
-            
+
             <!-- RIGA 1: DATA + BOTTONI -->
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
                 <span style="font-weight:bold; color:#333; font-size:0.95em;">${dataFormattata}</span>
                 <div style="display:flex; gap:8px;">
                     <button class="action-btn btn-edit" onclick="modificaNota(${n.id})" style="background:none; border:none; cursor:pointer;" title="Modifica">✏️</button>
-					<button class="action-btn btn-del" onclick="eliminaNota(${n.id})" style="background:none; border:none; cursor:pointer;" title="Elimina">🗑</button>
+                    <button class="action-btn btn-del" onclick="eliminaNota(${n.id})" style="background:none; border:none; cursor:pointer;" title="Elimina">🗑</button>
                 </div>
             </div>
-            
+
             <!-- RIGA 2: OGGETTO/DESCRIZIONE -->
             <div style="font-size:1.1em; color:#20c997; font-weight:600; margin-bottom:6px;">
                 ${n.oggetto}
             </div>
-            
+
             <!-- RIGA 3: IMPORTO / TESTO -->
             <div style="font-size:1em; color:#555; font-weight:500;">
                 ${valoreSotto}
             </div>
-            
+
         </div>`;
     });
 }
@@ -3112,267 +2997,6 @@ setTimeout(() => {
 
     window.resetFormNota = function() { window.idNotaModifica = null; document.getElementById('noteOggetto').value=''; document.getElementById('noteTesto').value=''; document.getElementById('noteDate').value=formatLocalYMD(new Date()); document.getElementById('btnSalvaNota').innerHTML="Salva Nota"; document.getElementById('btnSalvaNota').style.background="#20c997"; document.getElementById('btnSalvaNota').style.color="white"; document.getElementById('titoloBoxNote').textContent="Nuova Nota"; }
 
-    window.initPatrimonio = function(){ renderFondiConfig(); if(document.getElementById('patrimonioDate'))document.getElementById('patrimonioDate').value=formatLocalYMD(new Date()); renderPatrimonioTable(); }
-
-
-window.toggleModalPatrimonio = function() {
-    const m = document.getElementById('modalPatrimonioMain');
-    if (!m) return;
-
-    const aperto = m.classList.contains('patrimonio-aperto');
-
-    if (aperto) {
-        m.classList.remove('patrimonio-aperto');
-        m.style.display = 'none';
-        return;
-    }
-
-    if (typeof closeAllPanels === 'function') {
-        closeAllPanels();
-    }
-
-    if (m.parentElement !== document.body) {
-        document.body.appendChild(m);
-    }
-
-    m.classList.add('patrimonio-aperto');
-    m.style.display = 'block';
-
-    const contenuto = m.querySelector('.modal-content');
-
-    if (contenuto) {
-        contenuto.style.cssText =
-            'display:block !important;' +
-            'width:100% !important;' +
-            'max-width:none !important;' +
-            'min-width:0 !important;' +
-            'height:auto !important;' +
-            'max-height:none !important;' +
-            'margin:0 !important;' +
-            'padding:0 !important;' +
-            'box-sizing:border-box !important;' +
-            'background:transparent !important;' +
-            'border:0 !important;' +
-            'border-radius:0 !important;' +
-            'box-shadow:none !important;' +
-            'overflow:visible !important;';
-    }
-
-    if (typeof renderFondiConfig === 'function') {
-        renderFondiConfig();
-    }
-
-    if (typeof aggiornaLiquiditaSte === 'function') {
-        aggiornaLiquiditaSte();
-    }
-
-    if (typeof renderPatrimonioTable === 'function') {
-        renderPatrimonioTable();
-    }
-};
-
-
-window.renderFondiConfig = function() {
-    const div = document.getElementById('listFondiConfig'); 
-    if(!div) return;
-    
-    if(!window.fondiConfig || window.fondiConfig.length === 0) { 
-        div.innerHTML = '<div style="color:#999; text-align:center;">Nessun titolo.</div>'; 
-        renderPatrimonioInputs(); 
-        return; 
-    }
-
-    // Qui la modifica: ho aggiunto uno span style="color:green; font-size:0.8em;" che mostra formatEuro(f.investito)
-    div.innerHTML = window.fondiConfig.map(f => `
-        <div class="fondo-row">
-            <div class="fondo-nome">${f.nome}</div>
-            <div class="fondo-group">
-                <label class="fondo-label">Caricato (€) <span style="color:#2e7d32; font-weight:bold; margin-left:5px;">${formatEuro(f.investito)}</span></label>
-                <input type="number" step="0.01" class="fondo-input" value="${f.investito}" onchange="aggiornaConfigFondo('${f.id}','investito',this.value)">
-            </div>
-            <div class="fondo-group">
-                <label class="fondo-label">Quote</label>
-                <input type="number" step="0.001" class="fondo-input" value="${f.quote}" onchange="aggiornaConfigFondo('${f.id}','quote',this.value)">
-            </div>
-            <button class="btn-del-mini" onclick="rimuoviFondo('${f.id}')">&times;</button>
-        </div>
-    `).join('');
-    
-    renderPatrimonioInputs();
-}
-
-    window.aggiornaConfigFondo = async function(id, campo, val) { const f = window.fondiConfig.find(x => x.id === id); if(!f) return; f[campo] = parseFloat(val) || 0; if(campo==='investito') renderPatrimonioInputs(); await salvaSettingsSuFirebase(); }
-    window.aggiungiFondo = async function() {
-        const n = document.getElementById('newFondoNome').value.trim(), i = parseFloat(document.getElementById('newFondoInvestito').value) || 0, q = parseFloat(document.getElementById('newFondoQuote').value) || 0; if(!n) return;
-        if(!window.fondiConfig) window.fondiConfig = []; window.fondiConfig.push({ id: 'f'+Date.now(), nome: n, investito: i, quote: q });
-        document.getElementById('newFondoNome').value = ''; renderFondiConfig(); await salvaSettingsSuFirebase();
-    }
-    window.rimuoviFondo = async function(id) { if(confirm("Del?")){ window.fondiConfig=window.fondiConfig.filter(x=>x.id!==id); renderFondiConfig(); await salvaSettingsSuFirebase(); } }
-        window.renderPatrimonioInputs = function() {
-    const c = document.getElementById('patrimonioInputsContainer'); 
-    if(!c) return; 
-    c.innerHTML = '';
-    
-    (window.fondiConfig || []).forEach(f => {
-        c.innerHTML += `
-        <div style="margin-bottom:10px; padding:10px; background:white; border:1px solid #ddd; border-radius:5px;">
-            <div style="font-weight:bold; font-size:0.9em; margin-bottom:5px; color:#2c3e50;">${f.nome}</div>
-            
-            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
-                <!-- CAMPO ATTUALE -->
-                <div>
-                    <label style="font-size:0.7em; color:#666;">Attuale</label>
-                    <input type="number" step="0.01" id="val_${f.id}" 
-                           oninput="calcolaFruttiInput('${f.id}')" 
-                           placeholder="Totale">
-                </div>
-
-                <!-- CAMPO CARICATO (INVESTITO) -->
-                <div>
-                    <!-- QUI LA MODIFICA: Label Caricato + Valore formattato in verde -->
-                    <label style="font-size:0.7em; color:#666;">Caricato 
-                        <span style="color:#2e7d32; font-weight:bold;">${formatEuro(f.investito)}</span>
-                    </label>
-                    <input type="number" step="0.01" id="quote_${f.id}" 
-                           value="${f.investito}" 
-                           oninput="calcolaFruttiInput('${f.id}')">
-                </div>
-
-                <!-- CAMPO FRUTTI (DIFF / MAIL) -->
-                <div>
-                    <label style="font-size:0.7em; color:#666;">Diff / Mail</label>
-                    <input type="number" step="0.01" id="numQuote_${f.id}" 
-                           oninput="calcolaAttualeDaFrutti('${f.id}')" 
-                           placeholder="+/- €" 
-                           style="background:#fff; border:1px solid #ccc; font-weight:bold;">
-                </div>
-            </div>
-        </div>`;
-    });
-    aggiornaLiquiditaSte();
-}
-
-
-    // Caso B: Scrivo la DIFFERENZA (Mail) -> Calcolo il totale Attuale
-    window.calcolaAttualeDaFrutti = function(fid) {
-        const diffInserita = parseFloat(document.getElementById('numQuote_'+fid).value);
-        const caricato = parseFloat(document.getElementById('quote_'+fid).value) || 0;
-        const elAttuale = document.getElementById('val_'+fid);
-        const elDiff = document.getElementById('numQuote_'+fid);
-
-        // Colora subito il testo mentre scrivi (+ verde, - rosso)
-        if(!isNaN(diffInserita)) {
-            elDiff.style.color = diffInserita >= 0 ? '#28a745' : '#dc3545';
-        } else {
-            elDiff.style.color = '#333';
-            // Se cancelli la differenza, potresti voler pulire l'attuale? 
-            // Per ora lasciamo stare per non cancellare dati per sbaglio.
-            return;
-        }
-
-        // FORMULA: Attuale = Caricato + Guadagno(Mail)
-        const nuovoAttuale = caricato + diffInserita;
-        
-        elAttuale.value = nuovoAttuale.toFixed(2);
-    }
-
-
-
-    window.calcolaFruttiInput = function(fid){ const v=parseFloat(document.getElementById('val_'+fid).value)||0, c=parseFloat(document.getElementById('quote_'+fid).value)||0, diff=v-c, el=document.getElementById('numQuote_'+fid); el.value=diff.toFixed(2); el.style.color=diff>=0?'green':'red'; }
-    window.aggiornaLiquiditaSte = function() { const v=getSaldiVirtuali(), s=v.Ste+(window.balanceOffsets.Ste||0), el=document.getElementById('patrimonioLiq'); if(el){ el.value=formatEuro(s); el.dataset.value=s; } }
-    window.salvaRilevazionePatrimonio = async function() {
-        const dt = document.getElementById('patrimonioDate').value, liqIn = document.getElementById('patrimonioLiq'); if(!dt) return alert("Data!");
-        let liq = window.idPatrimonioModifica ? parseFloat(liqIn.value) : parseFloat(liqIn.dataset.value);
-        const dett = {}; let tot = liq; (window.fondiConfig || []).forEach(f => { const v = parseFloat(document.getElementById('val_' + f.id).value) || 0; const c = parseFloat(document.getElementById('quote_' + f.id).value) || 0; dett[f.id] = { val: v, quoteVal: c, numQuote: v - c }; tot += v; });
-        const obj = { id: window.idPatrimonioModifica || Date.now(), data: dt, liquidita: liq, totale: tot, dettagliFondi: dett };
-        if(window.idPatrimonioModifica) { const i = window.patrimonioHistory.findIndex(x=>x.id===window.idPatrimonioModifica); if(i!==-1) window.patrimonioHistory[i]=obj; } else window.patrimonioHistory.push(obj);
-        renderPatrimonioTable(); window.idPatrimonioModifica = null; 
-        (window.fondiConfig||[]).forEach(f => { if(document.getElementById('val_'+f.id)) document.getElementById('val_'+f.id).value=''; });
-        aggiornaLiquiditaSte(); liqIn.setAttribute('readonly', true); liqIn.style.border="";
-        const btn=document.querySelector("button[onclick='salvaRilevazionePatrimonio()']"); if(btn){btn.textContent="💾 Salva Rilevazione"; btn.style.background="#33691e"; btn.style.color="white";}
-        await salvaPatrimonioSuFirebase(obj);
-    }
-    window.renderPatrimonioTable = function() {
-        const tb = document.getElementById('patrimonioTbody'), th = document.getElementById('patrimonioThead'); if(!tb) return; tb.innerHTML = '';
-        window.patrimonioHistory.sort((a,b) => new Date(b.data) - new Date(a.data));
-        let hRow = `<tr><th class="th-date">Data</th><th class="th-tot">Totale</th><th class="th-liq">Liq. Ste</th>`;
-        (window.fondiConfig || []).forEach(f => { hRow += `<th colspan="3" class="th-fondi"><div style="font-weight:bold">${f.nome}</div><div style="font-size:0.75em;">Att | Car | Fru</div></th>`; }); hRow += `<th></th></tr>`; th.innerHTML = hRow;
-        window.patrimonioHistory.forEach(r => {
-            const [y,m,d] = r.data.split('-');
-            let h = `<tr><td class="td-base">${d}/${m}/${y}</td><td class="td-base td-tot">${formatEuro(r.totale)}</td><td class="td-base td-liq">${formatEuro(r.liquidita)}</td>`;
-            (window.fondiConfig || []).forEach(f => { const d = r.dettagliFondi[f.id] || {val:0, quoteVal:0, numQuote:0}; const c = d.numQuote >= 0 ? '#2e7d32' : '#c62828'; h += `<td class="td-base td-fondo-val">${formatEuro(d.val)}</td><td class="td-base" style="color:#666;">${formatEuro(d.quoteVal)}</td><td class="td-base" style="color:${c}; font-weight:bold;">${formatEuro(d.numQuote)}</td>`; });
-            h += `<td class="td-base"><button class="action-btn btn-edit" onclick="preparaModificaPatrimonio(${r.id})">✏️</button><button class="action-btn btn-del" onclick="eliminaPatrimonio(${r.id})">🗑</button></td></tr>`; tb.innerHTML += h;
-        });
-    }
-	
-	window.preparaModificaPatrimonio = function(id) {
-    const r = (window.patrimonioHistory || []).find(x => String(x.id) === String(id));
-
-    if (!r) {
-        alert("Rilevazione patrimonio non trovata.");
-        return;
-    }
-
-    window.idPatrimonioModifica = r.id;
-
-    const dateInput = document.getElementById('patrimonioDate');
-    const liqInput = document.getElementById('patrimonioLiq');
-
-    if (dateInput) dateInput.value = r.data;
-
-    if (liqInput) {
-        liqInput.value = Number(r.liquidita || 0).toFixed(2);
-        liqInput.dataset.value = r.liquidita || 0;
-        liqInput.removeAttribute('readonly');
-        liqInput.style.border = '2px solid #1565c0';
-    }
-
-    (window.fondiConfig || []).forEach(f => {
-        const dettaglio = (r.dettagliFondi || {})[f.id] || {
-            val: 0,
-            quoteVal: 0,
-            numQuote: 0
-        };
-
-        const valore = document.getElementById('val_' + f.id);
-        const quote = document.getElementById('quote_' + f.id);
-        const frutti = document.getElementById('numQuote_' + f.id);
-
-        if (valore) valore.value = Number(dettaglio.val || 0).toFixed(2);
-        if (quote) quote.value = Number(dettaglio.quoteVal || 0).toFixed(2);
-
-        if (frutti) {
-            const diff = Number(dettaglio.numQuote || 0);
-            frutti.value = diff.toFixed(2);
-            frutti.style.color = diff >= 0 ? 'green' : 'red';
-        }
-    });
-
-    const btn = document.querySelector(
-        "button[onclick='salvaRilevazionePatrimonio()']"
-    );
-
-    if (btn) {
-        btn.textContent = "✏️ Aggiorna rilevazione";
-        btn.style.background = "#1565c0";
-        btn.style.color = "white";
-    }
-
-    const nuovaRilevazione = document.getElementById('patrimonioForm')
-        || document.getElementById('sezioneNuovaRilevazione')
-        || document.querySelector('.patrimonio-form');
-
-    if (nuovaRilevazione) {
-        nuovaRilevazione.style.display = 'block';
-        nuovaRilevazione.scrollIntoView({
-            behavior: 'smooth',
-            block: 'start'
-        });
-    }
-};
-	
-	
-    window.eliminaPatrimonio = async function(id){ if(confirm("Del?")){ window.patrimonioHistory=window.patrimonioHistory.filter(x=>x.id!==id); renderPatrimonioTable(); await eliminaPatrimonioSuFirebase(id); } }
 
     window.aggiornaSuggerimentiDescrizione = function() {
         const cat = document.getElementById('categoria').value, dl = document.getElementById('listaSuggerimenti'); if(!dl) return; dl.innerHTML = '';
@@ -3386,17 +3010,66 @@ window.renderFondiConfig = function() {
     // IMPORT EXPORT
     window.triggerImport = function() { document.getElementById('fileInput').click(); }
     window.processaFile = function(inp) {
-        const f = inp.files[0]; if(!f) return; const r = new FileReader();
-        r.onload = async function(e) { try { const j = JSON.parse(e.target.result); if(j.tipo !== 'bilancio_sv_backup') return 
-		("File non valido"); if(!confirm("Importare? Dati verranno aggiunti.")) return;
-        const unisci = (t, s) => { if(s) s.forEach(x => { if(!t.includes(x)) t.push(x); }); };
-        unisci(window.categorie, j.config.categorie); unisci(window.tipiBolletta, j.config.bollette); unisci(window.nomiSuper, j.config.supermercati); if(j.offsets) window.balanceOffsets = j.offsets; await salvaSettingsSuFirebase();
-        for (const i of j.dati) if(!window.movimenti.some(x => x.id === i.id)) { window.movimenti.push(i); await salvaMovimentoSuFirebase(i); }
-        if(j.scadenze) for (const s of j.scadenze) if(!window.scadenze.some(x => x.id === s.id)) { window.scadenze.push(s); await salvaScadenzaSuFirebase(s); }
-        if(j.note) for (const n of j.note) if(!window.note.some(x => x.id === n.id)) { window.note.push(n); await salvaNotaSuFirebase(n); }
-        if(j.patrimonio) for (const p of j.patrimonio) if(!window.patrimonioHistory.some(x => x.id === p.id)) { window.patrimonioHistory.push(p); await salvaPatrimonioSuFirebase(p); }
-        alert("Import Completo!"); initUI(); closeAllPanels(); } catch(err) { alert("Errore"); } }; r.readAsText(f); inp.value = '';
-    }
+    const f = inp.files[0];
+    if (!f) return;
+
+    const r = new FileReader();
+    r.onload = async function(e) {
+        try {
+            const j = JSON.parse(e.target.result);
+            if (!j || j.tipo !== 'bilancio_sv_backup') {
+                return alert("File non valido");
+            }
+            if (!confirm("Importare? I dati verranno aggiunti.")) return;
+
+            const unisci = (t, s) => {
+                if (Array.isArray(s)) s.forEach(x => { if (!t.includes(x)) t.push(x); });
+            };
+
+            if (j.config) {
+                unisci(window.categorie, j.config.categorie);
+                unisci(window.tipiBolletta, j.config.bollette);
+                unisci(window.nomiSuper, j.config.supermercati);
+            }
+            if (j.offsets) window.balanceOffsets = j.offsets;
+            await salvaSettingsSuFirebase();
+
+            if (Array.isArray(j.dati)) {
+                for (const i of j.dati) {
+                    if (!window.movimenti.some(x => String(x.id) === String(i.id))) {
+                        window.movimenti.push(i);
+                        await salvaMovimentoSuFirebase(i);
+                    }
+                }
+            }
+            if (Array.isArray(j.scadenze)) {
+                for (const s of j.scadenze) {
+                    if (!window.scadenze.some(x => String(x.id) === String(s.id))) {
+                        window.scadenze.push(s);
+                        await salvaScadenzaSuFirebase(s);
+                    }
+                }
+            }
+            if (Array.isArray(j.note)) {
+                for (const n of j.note) {
+                    if (!window.note.some(x => String(x.id) === String(n.id))) {
+                        window.note.push(n);
+                        await salvaNotaSuFirebase(n);
+                    }
+                }
+            }
+
+            alert("Import Completo!");
+            initUI();
+            closeAllPanels();
+        } catch (err) {
+            console.error("Errore import JSON:", err);
+            alert("Errore durante l'importazione del file.");
+        }
+    };
+    r.readAsText(f);
+    inp.value = '';
+};
     window.eliminaMassivoPeriodo = async function() {
         const s = document.getElementById('exportStart').value, e = document.getElementById('exportEnd').value; if(!s || !e) return alert("Date?");
         const del = window.movimenti.filter(x => x.data >= s && x.data <= e); if(del.length===0) return alert("Niente da cancellare");
@@ -3407,87 +3080,87 @@ window.renderFondiConfig = function() {
     window.esportaDati = function() {
         const s = document.getElementById('exportStart').value, e = document.getElementById('exportEnd').value; if(!s || !e) return alert("Date?");
         const m = window.movimenti.filter(x => x.data >= s && x.data <= e);
-        const obj = { tipo: 'bilancio_sv_backup', dataExport: new Date().toISOString(), dati: m, scadenze: window.scadenze, note: window.note, patrimonio: window.patrimonioHistory, configFondi: window.fondiConfig, config: { categorie: window.categorie, bollette: window.tipiBolletta, supermercati: window.nomiSuper }, offsets: window.balanceOffsets };
+        const obj = { tipo: 'bilancio_sv_backup', dataExport: new Date().toISOString(), dati: m, scadenze: window.scadenze, note: window.note, config: { categorie: window.categorie, bollette: window.tipiBolletta, supermercati: window.nomiSuper }, offsets: window.balanceOffsets };
         const a=document.createElement('a'); a.href="data:text/json;charset=utf-8,"+encodeURIComponent(JSON.stringify(obj)); a.download=`bilancio_${s}_${e}.json`; document.body.appendChild(a); a.click(); a.remove();
     }
 
     // FUEL REPORT (Aggiornato con colonna €/L)
     window.renderFuelReport = function() {
-    const tbody = document.getElementById('fuelTableBody_NEW'), selAnno = document.getElementById('fuelYearSelect'); 
+    const tbody = document.getElementById('fuelTableBody_NEW'), selAnno = document.getElementById('fuelYearSelect');
     if(!tbody) return;
-    
+
     // Filtro movimenti: Benzina/Auto E SOLO conto 'Ste'
-    let all = window.movimenti.filter(x => { 
+    let all = window.movimenti.filter(x => {
         // 1. Controllo Categoria
-        const c = (x.categoria || "").toLowerCase(); 
+        const c = (x.categoria || "").toLowerCase();
         const isBenzina = c.includes('benz') || c.includes('auto') || (x.rawCat || "").toLowerCase().includes('benz');
-        
+
         if (!isBenzina) return false;
 
         // 2. Controllo Conto (Solo 'Ste')
         // Normalizziamo per essere sicuri (gestisce 'Ste', 'Carta Ste', 'Stipendio Ste', ecc.)
         const conto = (x.conto || "").toLowerCase();
-        return conto.includes('ste'); 
+        return conto.includes('ste');
     });
 
     all.sort((a,b) => new Date(a.data) - new Date(b.data));
 
     // Gestione anni
-    const anni = [...new Set(all.map(x => x.data.split('-')[0]))].sort().reverse(); 
+    const anni = [...new Set(all.map(x => x.data.split('-')[0]))].sort().reverse();
     if(anni.length===0) anni.push(new Date().getFullYear().toString());
-    
-    if (selAnno && selAnno.options.length !== anni.length) { 
-        selAnno.innerHTML = ''; 
-        anni.forEach(a => { const o=document.createElement('option'); o.value=a; o.text=a; selAnno.appendChild(o); }); 
+
+    if (selAnno && selAnno.options.length !== anni.length) {
+        selAnno.innerHTML = '';
+        anni.forEach(a => { const o=document.createElement('option'); o.value=a; o.text=a; selAnno.appendChild(o); });
     }
-    
-    const selA = selAnno ? selAnno.value : new Date().getFullYear().toString(); 
+
+    const selA = selAnno ? selAnno.value : new Date().getFullYear().toString();
     if(document.getElementById('lblAnnoSpesa')) document.getElementById('lblAnnoSpesa').textContent = selA;
 
     // Filtra per anno selezionato
-    const fAnno = all.filter(x => x.data.startsWith(selA)); 
+    const fAnno = all.filter(x => x.data.startsWith(selA));
     fAnno.sort((a,b) => new Date(b.data) - new Date(a.data)); // Ordine decrescente
 
     // Calcolo Totali
-    let totE = 0, totL = 0, totK = 0; 
-    fAnno.forEach(x => { 
-        totE += x.importo; 
-        if (x.datiBenzina) { 
+    let totE = 0, totL = 0, totK = 0;
+    fAnno.forEach(x => {
+        totE += x.importo;
+        if (x.datiBenzina) {
             const kmRiga = parseFloat(x.datiBenzina.km) || 0;
             const litriRiga = parseFloat(x.datiBenzina.litri) || 0;
-            
+
             // Sommo sempre i KM
-            totK += kmRiga; 
-            
+            totK += kmRiga;
+
             // Sommo i litri SOLO se i km di questa riga sono maggiori di 0
             if (kmRiga > 0) {
-                totL += litriRiga; 
+                totL += litriRiga;
             }
-        } 
+        }
     });
 
-    document.getElementById('fuelSpesa_NEW').textContent = formatEuro(totE); 
-    document.getElementById('fuelLitri_NEW').textContent = totL.toFixed(1); 
+    document.getElementById('fuelSpesa_NEW').textContent = formatEuro(totE);
+    document.getElementById('fuelLitri_NEW').textContent = totL.toFixed(1);
     document.getElementById('fuelKm_NEW').textContent = totK>0?totK:"-";
     document.getElementById('fuelAvg_NEW').textContent = (totL>0&&totK>0)?(totK/totL).toFixed(2)+" km/l":"-";
 
     // Render Tabella
-    tbody.innerHTML = ''; 
-    if(fAnno.length===0) { 
-        tbody.innerHTML='<tr><td colspan="6" style="text-align:center;">No Dati</td></tr>'; 
-        return; 
+    tbody.innerHTML = '';
+    if(fAnno.length===0) {
+        tbody.innerHTML='<tr><td colspan="6" style="text-align:center;">No Dati</td></tr>';
+        return;
     }
 
-    const mesi=["Gen","Feb","Mar","Apr","Mag","Giu","Lug","Ago","Set","Ott","Nov","Dic"]; 
+    const mesi=["Gen","Feb","Mar","Apr","Mag","Giu","Lug","Ago","Set","Ott","Nov","Dic"];
     let curM=-1;
 
-    fAnno.forEach(c => { 
-        const [y,m,d]=c.data.split('-'); 
-        const mi=parseInt(m)-1; 
-        
+    fAnno.forEach(c => {
+        const [y,m,d]=c.data.split('-');
+        const mi=parseInt(m)-1;
+
         // Intestazione Mese
-        if(mi!==curM){ 
-            curM=mi; 
+        if(mi!==curM){
+            curM=mi;
             tbody.innerHTML+=`<tr style="background:#fff3e0;color:#e65100;font-weight:bold;"><td colspan="6" style="font-size:0.8em;text-transform:uppercase;">${mesi[mi]} ${y}</td></tr>`;
         }
 
@@ -3500,7 +3173,7 @@ window.renderFondiConfig = function() {
         let prezzoLitro = '-';
         let ltNum = parseFloat(lt);
         if (ltNum > 0 && c.importo > 0) {
-            prezzoLitro = (c.importo / ltNum).toFixed(3); 
+            prezzoLitro = (c.importo / ltNum).toFixed(3);
         }
 
         tbody.innerHTML += `
@@ -3519,47 +3192,9 @@ window.renderFondiConfig = function() {
     });
 }
 
-// Variabile globale per ricordare quale scadenza stiamo modificando (null = nuova)
-window.scadenzaInModifica = null;
-
-// Funzione che prende i dati e li mette nel form in alto
-window.modificaScadenza = function(id) {
-    const s = window.scadenze.find(x => x.id === id);
-    if(!s) return;
-
-    // Imposta la variabile per ricordarsi che stiamo modificando
-    window.scadenzaInModifica = id;
-
-    // Popola i campi in alto
-    document.getElementById('scadDate').value = s.data || '';
-    document.getElementById('scadConto').value = s.conto || 'CC';
-    document.getElementById('scadImporto').value = s.importo || '';
-    document.getElementById('scadCategoria').value = s.categoria || '';
-    document.getElementById('scadDesc').value = s.descrizione || '';
-    document.getElementById('scadLink').value = s.link || '';
-
-    // Gestione sottocategoria (se esiste)
-    if(s.rawSub) {
-        document.getElementById('scadSub').value = s.rawSub;
-        document.getElementById('boxScadSub').style.display = 'block';
-    } else {
-        document.getElementById('boxScadSub').style.display = 'none';
-    }
-
-    // Cambia il testo e il colore del bottone per far capire che stiamo modificando
-    const btn = document.querySelector('button[onclick="salvaNuovaScadenza()"]');
-    if(btn) {
-        btn.innerHTML = "✏️ Aggiorna Scadenza";
-        btn.style.background = "#ff9800"; // Colore arancione
-    }
-
-    // Scorri la pagina fino al form in alto
-    document.getElementById('scadDate').scrollIntoView({behavior: "smooth"});
-};
-
 window.preparaModificaScadenza = function(id) {
-    const s = window.scadenze.find(x => x.id === id);
-    if(!s) return alert("Errore");
+    const s = window.scadenze.find(x => String(x.id) === String(id));
+    if (!s) return alert("Errore");
 
     window.idScadenzaInModifica = s.id;
 
@@ -3567,128 +3202,70 @@ window.preparaModificaScadenza = function(id) {
     document.getElementById('scadConto').value = s.conto || 'CC';
     document.getElementById('scadImporto').value = s.importo || '';
     document.getElementById('scadCategoria').value = s.categoria || '';
-    document.getElementById('scadDesc').value = s.descrizione || '';
     document.getElementById('scadLink').value = s.link || '';
 
-    if(s.rawSub) {
-        document.getElementById('scadSub').value = s.rawSub;
-        document.getElementById('boxScadSub').style.display = 'block';
+    gestisciCatScadenza();
+
+    if (s.categoria === 'Bolletta') {
+        document.getElementById('scadSub').value = s.rawSub || '';
+        document.getElementById('scadConsumo').value = s.bollettaConsumo || '';
+        document.getElementById('scadDal').value = s.bollettaDal || '';
+        document.getElementById('scadAl').value = s.bollettaAl || '';
+        gestisciCatScadenza();
+        if (s.bollettaUnita) document.getElementById('scadUnita').value = s.bollettaUnita;
     } else {
-        document.getElementById('boxScadSub').style.display = 'none';
+        document.getElementById('scadConsumo').value = '';
+        document.getElementById('scadDal').value = '';
+        document.getElementById('scadAl').value = '';
+        document.getElementById('scadUnita').value = '';
     }
 
-    if(s.categoria === 'Bolletta') {
-        if(s.rawSub) document.getElementById('scadSub').value = s.rawSub;
-        if(s.bollettaConsumo) document.getElementById('scadConsumo').value = s.bollettaConsumo;
-        if(s.bollettaUnita) document.getElementById('scadUnita').value = s.bollettaUnita;
-        if(s.bollettaDal) document.getElementById('scadDal').value = s.bollettaDal;
-        if(s.bollettaAl) document.getElementById('scadAl').value = s.bollettaAl;
+    document.getElementById('scadDesc').value = s.descrizione || '';
 
-        document.getElementById('boxScadSub').style.display = 'block';
-        document.getElementById('boxScadPeriodo').style.display = 'block';
-    } else {
-        document.getElementById('scadSub').value = '';
-        document.getElementById('boxScadSub').style.display = 'none';
-        document.getElementById('boxScadPeriodo').style.display = 'none';
-    }
-
-    // --- NUOVO: Aggiorna e mostra i bottoni ---
     const btn = document.getElementById('btnSalvaUnico');
-    if(btn) {
+    if (btn) {
         btn.innerHTML = "✏️ Modifica Scadenza";
         btn.style.background = "#ff9800";
     }
-    if(document.getElementById('btnAnnullaScadenza')) {
-        document.getElementById('btnAnnullaScadenza').style.display = 'block';
-    }
-    // ------------------------------------------
+    const btnAnnulla = document.getElementById('btnAnnullaScadenza');
+    if (btnAnnulla) btnAnnulla.style.display = 'block';
 
-    document.getElementById('scadDate').scrollIntoView({behavior: "smooth"});
+    document.getElementById('scadDate').scrollIntoView({ behavior: "smooth" });
 };
 
-
 window.annullaModificaScadenza = function() {
-    window.idScadenzaInModifica = null; 
+    window.idScadenzaInModifica = null;
 
-    // Svuota tutti i campi
+    // Reset campi e visibilità
     document.getElementById('scadDate').value = '';
-    document.getElementById('scadConto').value = 'CC'; // o 'Ste' in base al tuo default
+    document.getElementById('scadConto').value = 'CC';
     document.getElementById('scadImporto').value = '';
-    document.getElementById('scadCategoria').value = '';
     document.getElementById('scadDesc').value = '';
     document.getElementById('scadLink').value = '';
-    document.getElementById('scadSub').value = '';
     document.getElementById('scadConsumo').value = '';
     document.getElementById('scadDal').value = '';
     document.getElementById('scadAl').value = '';
+    document.getElementById('scadSub').value = '';
     document.getElementById('scadUnita').value = '';
+    document.getElementById('scadCategoria').value = '';
 
     document.getElementById('boxScadSub').style.display = 'none';
     document.getElementById('boxScadPeriodo').style.display = 'none';
 
-    // Ripristina il bottone principale (testo e colore CSS originale, di solito l'azzurro primario)
+    // Ripristino bottone Salva
     const btn = document.getElementById('btnSalvaUnico');
-    if(btn) {
+    if (btn) {
         btn.innerHTML = "Salva Scadenza";
-        btn.style.background = ""; // Togliendo l'arancione in linea, riprende il colore CSS della classe btn-scadenza
+        btn.style.background = "";
     }
 
-    // Nasconde Annulla
-    if(document.getElementById('btnAnnullaScadenza')) {
-        document.getElementById('btnAnnullaScadenza').style.display = 'none';
-    }
-	
-	aggiornaBottoniVisibili(); // <-- AGGIUNGI ALLA FINE
-};
-
-
-window.gestisciCategoriaScadenza = function() {
-    const cat = document.getElementById('scadCategoria').value;
-    const boxSub = document.getElementById('boxScadSub');
-    const boxPeriodo = document.getElementById('boxScadPeriodo');
-    const selSub = document.getElementById('scadSub');
-
-    if (!boxSub || !selSub) return;
-
-    if (cat === 'Bolletta') {
-        boxSub.style.display = 'block';
-
-        selSub.innerHTML = '<option value="">Scegli il tipo di bolletta</option>';
-        window.tipiBolletta.forEach(x => {
-            const opt = document.createElement('option');
-            opt.value = x;
-            opt.text = x;
-            selSub.appendChild(opt);
-        });
-
-        if (boxPeriodo) boxPeriodo.style.display = 'none';
-    } else {
-        selSub.innerHTML = '<option value="">-- Seleziona --</option>';
-        boxSub.style.display = 'none';
-        if (boxPeriodo) boxPeriodo.style.display = 'none';
+    // Nascondo tasto Annulla
+    const btnAnnulla = document.getElementById('btnAnnullaScadenza');
+    if (btnAnnulla) {
+        btnAnnulla.style.display = 'none';
     }
 };
 
-
-window.gestisciTipoBollettaScadenza = function() {
-    const tipo = document.getElementById('scadSub').value;
-    const boxPeriodo = document.getElementById('boxScadPeriodo');
-    const unita = document.getElementById('scadUnita');
-
-    const speciali = ['Enel', 'Gas', 'Acqua'];
-    const isSpeciale = speciali.includes(tipo);
-
-    if (boxPeriodo) boxPeriodo.style.display = isSpeciale ? 'block' : 'none';
-
-    if (unita) {
-        if (tipo === 'Enel') unita.value = 'kWh';
-        else if (tipo === 'Gas') unita.value = 'Smc';
-        else if (tipo === 'Acqua') unita.value = 'm³';
-        else unita.value = '';
-    }
-};
-
-// Devi sovrascrivere la tua funzione salvaNuovaScadenza() esistente con questa:
 window.salvaNuovaScadenza = async function() {
     const data = document.getElementById('scadDate').value;
     const conto = document.getElementById('scadConto').value;
@@ -3696,14 +3273,17 @@ window.salvaNuovaScadenza = async function() {
     const cat = document.getElementById('scadCategoria').value;
     const descBase = document.getElementById('scadDesc').value.trim();
     const link = document.getElementById('scadLink').value.trim();
-    let sub = '';
-
-    if (document.getElementById('boxScadSub').style.display !== 'none') {
-        sub = document.getElementById('scadSub').value;
-    }
+    const sub = (cat === 'Bolletta' && document.getElementById('boxScadSub').style.display !== 'none')
+        ? document.getElementById('scadSub').value
+        : '';
 
     if (!data || !cat) {
         alert('Compila data e categoria.');
+        return;
+    }
+
+    if (cat === 'Bolletta' && !sub) {
+        alert('Per Bolletta, scegli il tipo di bolletta.');
         return;
     }
 
@@ -3713,14 +3293,15 @@ window.salvaNuovaScadenza = async function() {
         return `${d}/${m}/${y.slice(-2)}`;
     };
 
-    const consumo = document.getElementById('scadConsumo')?.value || '';
-    const unita = document.getElementById('scadUnita')?.value || '';
-    const dataDal = document.getElementById('scadDal')?.value || '';
-    const dataAl = document.getElementById('scadAl')?.value || '';
+    const speciali = ['Enel', 'Gas', 'Acqua'];
+    const usaConsumo = cat === 'Bolletta' && speciali.includes(sub);
+    const consumo = usaConsumo ? (document.getElementById('scadConsumo')?.value || '') : '';
+    const unita = usaConsumo ? (document.getElementById('scadUnita')?.value || '') : '';
+    const dataDal = usaConsumo ? (document.getElementById('scadDal')?.value || '') : '';
+    const dataAl = usaConsumo ? (document.getElementById('scadAl')?.value || '') : '';
 
     const ricostruisciDescrizioneBolletta = () => {
-        const subBolletta = document.getElementById('scadSub')?.value || '';
-        let descComposta = `Bolletta ${subBolletta}`;
+        let descComposta = `Bolletta ${sub}`;
 
         if (consumo && consumo.trim() !== '') {
             descComposta += ` - (${consumo.trim()} ${unita.replace('/', '').trim()})`;
@@ -3740,7 +3321,7 @@ window.salvaNuovaScadenza = async function() {
     let scadenzaObj = null;
 
     if (window.idScadenzaInModifica !== null) {
-        const indice = window.scadenze.findIndex(x => x.id === window.idScadenzaInModifica);
+        const indice = window.scadenze.findIndex(x => String(x.id) === String(window.idScadenzaInModifica));
 
         if (indice !== -1) {
             window.scadenze[indice].data = data;
@@ -3800,37 +3381,6 @@ window.salvaNuovaScadenza = async function() {
 
     if (typeof window.annullaModificaScadenza === 'function') {
         window.annullaModificaScadenza();
-    }
-};
-
-window.annullaModificaScadenza = function() {
-    window.idScadenzaInModifica = null;
-
-    // Reset campi e visibilità
-    document.getElementById('scadDate').value = '';
-    document.getElementById('scadImporto').value = '';
-    document.getElementById('scadDesc').value = '';
-    document.getElementById('scadLink').value = '';
-    document.getElementById('scadConsumo').value = '';
-    document.getElementById('scadDal').value = '';
-    document.getElementById('scadAl').value = '';
-    document.getElementById('scadSub').value = '';
-    document.getElementById('scadCategoria').value = '';
-    
-    document.getElementById('boxScadSub').style.display = 'none';
-    document.getElementById('boxScadPeriodo').style.display = 'none';
-
-    // Ripristino bottone Salva usando il suo nuovo ID
-    const btn = document.getElementById('btnSalvaUnico');
-    if(btn) {
-        btn.innerHTML = "Salva Scadenza";
-        btn.style.background = ""; 
-    }
-
-    // Nascondo tasto Annulla
-    const btnAnnulla = document.getElementById('btnAnnullaScadenza');
-    if(btnAnnulla) {
-        btnAnnulla.style.display = 'none';
     }
 };
 
